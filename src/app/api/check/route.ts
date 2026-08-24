@@ -97,6 +97,7 @@ export async function POST(request: Request) {
       if (result.status === "fulfilled") {
         results.push(...result.value);
       } else {
+        // nosemgrep: javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring -- checkerNames はモジュール内定数で外部入力ではない
         console.error(`Checker ${checkerNames[i]} failed:`, result.reason);
         skipped.push(checkerNames[i]);
       }
